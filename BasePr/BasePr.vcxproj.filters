@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="MilPattern.cpp">
+      <Filter>mil</Filter>
+    </ClCompile>
+    <ClCompile Include="MilSystem.cpp">
+      <Filter>mil</Filter>
+    </ClCompile>
+    <ClCompile Include="MilMod.cpp">
+      <Filter>mil</Filter>
+    </ClCompile>
+    <ClCompile Include="CPRTemp.cpp">
+      <Filter>mil</Filter>
+    </ClCompile>
+    <ClCompile Include="BasePr.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cputimer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgInsSet.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiJogMvTo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PtInPolygon.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PRPara.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ins.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="someapi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StdAfx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Algthms.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MilBlob.cpp">
+      <Filter>mil</Filter>
+    </ClCompile>
+    <ClCompile Include="hmi\ImageView.cpp">
+      <Filter>hmi</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MilPattern.h">
+      <Filter>mil</Filter>
+    </ClInclude>
+    <ClInclude Include="MilSystem.h">
+      <Filter>mil</Filter>
+    </ClInclude>
+    <ClInclude Include="MilMod.h">
+      <Filter>mil</Filter>
+    </ClInclude>
+    <ClInclude Include="CPRTemp.h">
+      <Filter>mil</Filter>
+    </ClInclude>
+    <ClInclude Include="BasePr.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="cputimer.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgInsSet.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiJogMvTo.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PtInPolygon.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PRPara.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ins.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="someapi.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StdAfx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource1.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Algthms.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MilBlob.h">
+      <Filter>mil</Filter>
+    </ClInclude>
+    <ClInclude Include="hmi\ImageView.h">
+      <Filter>hmi</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="ReadMe.txt" />
+    <CustomBuild Include="BasePr.def">
+      <Filter>Source Files</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\Button4.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="res\Button3.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="res\Button2.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="res\Button1.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="mil">
+      <UniqueIdentifier>{2e613add-6b10-41cb-a834-58f02d750504}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{c17befd5-8e25-48bb-a5e2-792c0c4e42f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="hmi">
+      <UniqueIdentifier>{d7cf83b9-764d-496c-a17c-6ee60c855777}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{350b9ec3-ff46-4782-a862-25717994127f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{80983250-c824-45bf-a9c0-db63c18e1812}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="BasePr.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

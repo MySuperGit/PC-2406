@@ -1,0 +1,28 @@
+﻿#pragma once
+
+
+// DlgSysListenSw 对话框
+
+class DlgSysListenSw : public CDialogBasEx
+{
+	DECLARE_DYNAMIC(DlgSysListenSw)
+
+public:
+	DlgSysListenSw(CWnd* pParent = nullptr);   // 标准构造函数
+	virtual ~DlgSysListenSw();
+
+// 对话框数据
+#ifdef AFX_DESIGN_TIME
+	enum { IDD = IDD_SYS_LISTEN_SW };
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+
+	DECLARE_MESSAGE_MAP()
+public:
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedChkWaterErrorSw();
+	afx_msg void OnShowWindow(BOOL bShow, UINT nStatus);
+	afx_msg void OnDestroy();
+};

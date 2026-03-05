@@ -1,0 +1,4 @@
+// Microsoft Visual C++ generated Help ID include file.
+// Used by IC_Bond.rc
+//
+#define HIDC_STATIC                     0x80e7ffff    // IDD_UIDLG_PRA_DELAY

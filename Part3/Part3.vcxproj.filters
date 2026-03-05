@@ -1,0 +1,812 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="AllAuto.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="AllFlag.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseModule.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="DialogKeybd.cpp">
+      <Filter>Key Board</Filter>
+    </ClCompile>
+    <ClCompile Include="DialogKeybdT.cpp">
+      <Filter>Key Board</Filter>
+    </ClCompile>
+    <ClCompile Include="Lang\CShareMemory.cpp">
+      <Filter>Language</Filter>
+    </ClCompile>
+    <ClCompile Include="Lang\LangId.cpp">
+      <Filter>Language</Filter>
+    </ClCompile>
+    <ClCompile Include="Lang\Markup.cpp">
+      <Filter>Language</Filter>
+    </ClCompile>
+    <ClCompile Include="IC_Bond.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgSysTime.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainBondWnd.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainUiBond.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainUiLog.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiJogMvTo.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="PrgEpcDlg.cpp">
+      <Filter>Products Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiPrgWfR.cpp">
+      <Filter>Products Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiPrgWf1.cpp">
+      <Filter>Products Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiPrgEdt1.cpp">
+      <Filter>Products Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgSaveAs.cpp">
+      <Filter>Products Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgPrgName.cpp">
+      <Filter>Products Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainUiPrg.cpp">
+      <Filter>Products Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgFileprg.cpp">
+      <Filter>Products Learning</Filter>
+    </ClCompile>
+    <ClCompile Include="bond\001AutoWh_A.cpp">
+      <Filter>Die Bonding</Filter>
+    </ClCompile>
+    <ClCompile Include="bond\002AutoDb_A.cpp">
+      <Filter>Die Bonding</Filter>
+    </ClCompile>
+    <ClCompile Include="bond\003AutoWf_A.cpp">
+      <Filter>Die Bonding</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainUIPara.cpp">
+      <Filter>Delay Parameter</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUIParaPick.cpp">
+      <Filter>Delay Parameter</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUIParaDelay.cpp">
+      <Filter>Delay Parameter</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgManualAlg.cpp">
+      <Filter>Alarm</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMsgBox.cpp">
+      <Filter>Alarm</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMsgBox2.cpp">
+      <Filter>Alarm</Filter>
+    </ClCompile>
+    <ClCompile Include="UserMsgBox.cpp">
+      <Filter>Alarm</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainUiSys.cpp">
+      <Filter>System Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgSysBdTab.cpp">
+      <Filter>System Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgSysEpRc.cpp">
+      <Filter>System Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiSysDnPk.cpp">
+      <Filter>System Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiSysInspect.cpp">
+      <Filter>System Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgDiagMtrBse.cpp">
+      <Filter>Machine action</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiDiagMtrGeneral.cpp">
+      <Filter>Machine action</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiDiagMtrIO.cpp">
+      <Filter>Machine action</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUIMtrIOPwm.cpp">
+      <Filter>Machine action</Filter>
+    </ClCompile>
+    <ClCompile Include="Algthms.cpp">
+      <Filter>Run</Filter>
+    </ClCompile>
+    <ClCompile Include="CIniRead.cpp">
+      <Filter>Run</Filter>
+    </ClCompile>
+    <ClCompile Include="g_Func.cpp">
+      <Filter>Run</Filter>
+    </ClCompile>
+    <ClCompile Include="Log.cpp">
+      <Filter>Run</Filter>
+    </ClCompile>
+    <ClCompile Include="LogIn.cpp">
+      <Filter>Run</Filter>
+    </ClCompile>
+    <ClCompile Include="PointF.cpp">
+      <Filter>Run</Filter>
+    </ClCompile>
+    <ClCompile Include="StdAfx.cpp">
+      <Filter>Soure Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgLogIn.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="bond\004AutoWh_B.cpp">
+      <Filter>Die Bonding</Filter>
+    </ClCompile>
+    <ClCompile Include="bond\006AutoWf_B.cpp">
+      <Filter>Die Bonding</Filter>
+    </ClCompile>
+    <ClCompile Include="bond\005AutoDb_B.cpp">
+      <Filter>Die Bonding</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainUiOven.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgSysOven.cpp">
+      <Filter>System Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgSysTmpCfg.cpp">
+      <Filter>System Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgUiSysRc.cpp">
+      <Filter>System Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="allwork.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="01下片取料.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="02固晶台A.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="03固晶台出料A.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="04点胶台.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="05点胶.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="06点胶台出料.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="07固晶台B.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="08固晶台出料B.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="11跳线台.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="12切跳线.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="13贴跳线.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="14跳线台出料.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="15烤炉进料.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="16烤炉循环.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="17烤炉出料.cpp">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="18料盒出料.CPP">
+      <Filter>Thread Pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\ProductionStats.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GraphStatic.cpp">
+      <Filter>Module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ButtonSt\BCMenu.cpp">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ButtonSt\BkDialogST.cpp">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ButtonSt\BtnST.cpp">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ButtonSt\CeXDib.cpp">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ButtonSt\HyperLink.cpp">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ButtonSt\ShadeButtonST.cpp">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ButtonSt\WinXPButtonST.cpp">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ColoredCombo\ColoredEditInCombo.cpp">
+      <Filter>Module\GUI\ColoredCombo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ColoredCombo\ColoredCombo.cpp">
+      <Filter>Module\GUI\ColoredCombo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\ColoredCombo\ColoredEdit.cpp">
+      <Filter>Module\GUI\ColoredCombo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\EnTabCtrl\BaseTabCtrl.cpp">
+      <Filter>Module\GUI\EnTabCtrl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\EnTabCtrl\EnTabCtrl.cpp">
+      <Filter>Module\GUI\EnTabCtrl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\QBufferDc\QBufferDC.cpp">
+      <Filter>Module\GUI\QBufferDc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\SmartEdit\SmartEdit.cpp">
+      <Filter>Module\GUI\SmartEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\SmartEdit\Sliders.cpp">
+      <Filter>Module\GUI\SmartEdit</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\DialogBasEx.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\DialogBasExt.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\IoCheckButton.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\IoLedStatic.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\JogButton.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\MyColorBtn.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\MyColorSmartEdit.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\MyColorSpin.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\MyDialogBar.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\MyTabCtrl.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\UPngButton.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\AutoRepeatButton.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\ButtonEx.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Hmi\DialogBaseEx.cpp">
+      <Filter>Module\Hmi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\CustomSpinButton.cpp">
+      <Filter>Module\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\CXListCtrl.cpp">
+      <Filter>Module\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\HeaderCtrlCl.cpp">
+      <Filter>Module\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\GUI\MySmartEdit.cpp">
+      <Filter>Module\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="kernel\globalobj.cpp">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="kernel\progdata.cpp">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="kernel\sysdata.cpp">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="kernel\MachineData.cpp">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Tools\MiniDumper.cpp">
+      <Filter>Module\Toos</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Tools\cputimer.cpp">
+      <Filter>Module\Toos</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Tools\Takescreen.cpp">
+      <Filter>Module\Toos</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Module\Tools\MySocket.cpp">
+      <Filter>Module\Toos</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgSysListenSw.cpp" />
+    <ClCompile Include="kernel\CInspectData.cpp">
+      <Filter>Kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainUiDebug.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+    <ClCompile Include="DlgMainUiDiag.cpp">
+      <Filter>Main Dialogue</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StdAfx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="allwork.h">
+      <Filter>Thread Pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\exh\ImageView.h">
+      <Filter>Import</Filter>
+    </ClInclude>
+    <ClInclude Include="..\exh\ins.h">
+      <Filter>Import</Filter>
+    </ClInclude>
+    <ClInclude Include="..\exh\Inspect_C.h">
+      <Filter>Import</Filter>
+    </ClInclude>
+    <ClInclude Include="..\exh\tools.h">
+      <Filter>Import</Filter>
+    </ClInclude>
+    <ClInclude Include="..\exh\sdata.h">
+      <Filter>Import</Filter>
+    </ClInclude>
+    <ClInclude Include="DialogKeybd.h">
+      <Filter>Key Board</Filter>
+    </ClInclude>
+    <ClInclude Include="DialogKeybdT.h">
+      <Filter>Key Board</Filter>
+    </ClInclude>
+    <ClInclude Include="Lang\CShareMemory.h">
+      <Filter>Language</Filter>
+    </ClInclude>
+    <ClInclude Include="Lang\LangId.h">
+      <Filter>Language</Filter>
+    </ClInclude>
+    <ClInclude Include="Lang\Markup.h">
+      <Filter>Language</Filter>
+    </ClInclude>
+    <ClInclude Include="IC_Bond.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgSysTime.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainBondWnd.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainUiBond.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainUiLog.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiJogMvTo.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="PrgEpcDlg.h">
+      <Filter>Products Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiPrgWfR.h">
+      <Filter>Products Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiPrgWf1.h">
+      <Filter>Products Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiPrgEdt1.h">
+      <Filter>Products Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgSaveAs.h">
+      <Filter>Products Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgPrgName.h">
+      <Filter>Products Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainUiPrg.h">
+      <Filter>Products Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgFileprg.h">
+      <Filter>Products Learning</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainUIPara.h">
+      <Filter>Delay Parameter</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUIParaPick.h">
+      <Filter>Delay Parameter</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUIParaDelay.h">
+      <Filter>Delay Parameter</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgManualAlg.h">
+      <Filter>Alarm</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMsgBox.h">
+      <Filter>Alarm</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMsgBox2.h">
+      <Filter>Alarm</Filter>
+    </ClInclude>
+    <ClInclude Include="UserMsgBox.h">
+      <Filter>Alarm</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainUiSys.h">
+      <Filter>System Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgSysBdTab.h">
+      <Filter>System Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgSysEpRc.h">
+      <Filter>System Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiSysDnPk.h">
+      <Filter>System Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiSysInspect.h">
+      <Filter>System Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgDiagMtrBse.h">
+      <Filter>Machine action</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiDiagMtrGeneral.h">
+      <Filter>Machine action</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiDiagMtrIO.h">
+      <Filter>Machine action</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUIMtrIOPwm.h">
+      <Filter>Machine action</Filter>
+    </ClInclude>
+    <ClInclude Include="Algthms.h">
+      <Filter>Run</Filter>
+    </ClInclude>
+    <ClInclude Include="CIniRead.h">
+      <Filter>Run</Filter>
+    </ClInclude>
+    <ClInclude Include="g_Func.h">
+      <Filter>Run</Filter>
+    </ClInclude>
+    <ClInclude Include="Log.h">
+      <Filter>Run</Filter>
+    </ClInclude>
+    <ClInclude Include="LogIn.h">
+      <Filter>Run</Filter>
+    </ClInclude>
+    <ClInclude Include="PointF.h">
+      <Filter>Run</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgLogIn.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainUiOven.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgSysOven.h">
+      <Filter>System Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgSysTmpCfg.h">
+      <Filter>System Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgUiSysRc.h">
+      <Filter>System Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\ProductionStats.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GraphStatic.h">
+      <Filter>Module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ButtonSt\BCMenu.h">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ButtonSt\BkDialogST.h">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ButtonSt\BtnST.h">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ButtonSt\CeXDib.h">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ButtonSt\HyperLink.h">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ButtonSt\ShadeButtonST.h">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ButtonSt\WinXPButtonST.h">
+      <Filter>Module\GUI\ButtonSt</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ColoredCombo\ColoredEditInCombo.h">
+      <Filter>Module\GUI\ColoredCombo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ColoredCombo\ColoredCombo.h">
+      <Filter>Module\GUI\ColoredCombo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\ColoredCombo\ColoredEdit.h">
+      <Filter>Module\GUI\ColoredCombo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\EnTabCtrl\EnTabCtrl.h">
+      <Filter>Module\GUI\EnTabCtrl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\EnTabCtrl\BaseTabCtrl.h">
+      <Filter>Module\GUI\EnTabCtrl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\QBufferDc\QBufferDC.h">
+      <Filter>Module\GUI\QBufferDc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\SmartEdit\SmartEdit.h">
+      <Filter>Module\GUI\SmartEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\SmartEdit\Sliders.h">
+      <Filter>Module\GUI\SmartEdit</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\DialogBasEx.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\DialogBasExt.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\IoCheckButton.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\IoLedStatic.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\JogButton.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\MyColorBtn.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\MyColorSmartEdit.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\MyColorSpin.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\MyDialogBar.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\MyTabCtrl.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\UPngButton.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\AutoRepeatButton.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\ButtonEx.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Hmi\DialogBaseEx.h">
+      <Filter>Module\Hmi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\CustomSpinButton.h">
+      <Filter>Module\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\CXListCtrl.h">
+      <Filter>Module\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\HeaderCtrlCl.h">
+      <Filter>Module\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\GUI\MySmartEdit.h">
+      <Filter>Module\GUI</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel\globalobj.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel\progdata.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel\sysdata.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel\CInspectData.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel\MachineData.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Tools\MiniDumper.h">
+      <Filter>Module\Toos</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Tools\cputimer.h">
+      <Filter>Module\Toos</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Tools\Takescreen.h">
+      <Filter>Module\Toos</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Module\Tools\MySocket.h">
+      <Filter>Module\Toos</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgSysListenSw.h" />
+    <ClInclude Include="IODefine.h">
+      <Filter>Run</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainUiDebug.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+    <ClInclude Include="DlgMainUiDiag.h">
+      <Filter>Main Dialogue</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="res\IC_Bond.ico">
+      <Filter>Resource Files</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="resource.hm">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="..\Bt_Bin1\LanguageXML\Chinese.xml">
+      <Filter>Language</Filter>
+    </None>
+    <None Include="..\Bt_Bin1\LanguageXML\English.xml">
+      <Filter>Language</Filter>
+    </None>
+    <None Include="IC_Bond.rc2">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\IC_Bond.ico">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\IC_BondDoc.ico">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\StartDis.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\StartHot.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\StartNor.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\StopDis.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\StopHot.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\StopNor.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\Toolbar.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\Button1.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\Button2.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\Button3.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\Button4.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\res\ButtonRed.bmp">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{8d138e2f-d5c2-4696-9583-b8b016e75ef7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Import">
+      <UniqueIdentifier>{d2f17da9-7bff-41c1-8bab-1fe203f4a4e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Run">
+      <UniqueIdentifier>{c6634410-ae2e-4a6f-80cc-20ef009e66fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Soure Files">
+      <UniqueIdentifier>{173a690d-1a5f-4ecc-9646-d3c927a4c604}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{36a7e021-53d6-44b1-b3ba-6676a4f8457e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Main Dialogue">
+      <UniqueIdentifier>{e34d1483-bcde-4c6f-a24f-d8a22c05f9dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Key Board">
+      <UniqueIdentifier>{a008dc58-c3c7-472d-949c-6387b2a3fbfd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Products Learning">
+      <UniqueIdentifier>{72bfc235-4e5c-4ffc-95ae-c88c29a7b4ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Alarm">
+      <UniqueIdentifier>{06f4b001-3508-4d70-b49d-c11fd8c2a773}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="System Settings">
+      <UniqueIdentifier>{07a06a2b-de10-42bb-b5c4-e7f27b7a816a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Delay Parameter">
+      <UniqueIdentifier>{d24664a7-bc67-4e46-9b0c-f3e68b16929c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Machine action">
+      <UniqueIdentifier>{5746b95e-db26-4f68-bb46-edbff18e6060}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Die Bonding">
+      <UniqueIdentifier>{9118b0c4-54e2-4f2f-8ecd-646d3f4a7327}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Language">
+      <UniqueIdentifier>{cb919bba-0404-4b85-87b6-c09f0048d32f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Thread Pool">
+      <UniqueIdentifier>{50f3333c-3648-4d19-b19d-3efd701a0005}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module">
+      <UniqueIdentifier>{1e4dde04-8986-40d2-b1d1-925b74c1a609}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module\GUI">
+      <UniqueIdentifier>{76b82767-9f05-4a0e-8cd1-7652629212b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module\Hmi">
+      <UniqueIdentifier>{091a2c43-c5ff-46d1-a68e-b55e7f5361b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module\GUI\ButtonSt">
+      <UniqueIdentifier>{3480eb73-f450-43e1-9fd2-53ec52689567}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module\GUI\ColoredCombo">
+      <UniqueIdentifier>{0e23b237-4415-42bd-9e05-d9335b639e00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module\GUI\EnTabCtrl">
+      <UniqueIdentifier>{c16c9021-300f-4443-8581-513d1c432466}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module\GUI\QBufferDc">
+      <UniqueIdentifier>{3464cb9c-8820-4102-af78-0139efa01235}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module\GUI\SmartEdit">
+      <UniqueIdentifier>{d0caad32-29e0-44bd-b3f3-bc49ace2ea1b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Kernel">
+      <UniqueIdentifier>{1c2db66d-e10c-4b5d-ab6c-bf559a3bead9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Module\Toos">
+      <UniqueIdentifier>{ed108e20-2cd6-47ed-a8d5-36e531de016a}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="IC_Bond.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

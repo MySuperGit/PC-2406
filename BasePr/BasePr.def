@@ -1,0 +1,8 @@
+; BasePr.def : Declares the module parameters for the DLL.
+
+LIBRARY     "BasePr.dll"
+DESCRIPTION  'BasePr Windows Dynamic Link Library'
+
+EXPORTS
+    ; Explicit exports can go here
+    

@@ -1,0 +1,201 @@
+
+#ifndef _OVEN_DATA_H_
+#define _OVEN_DATA_H_
+
+
+#define WM_USER_SHOW_UART_DATA (WM_USER+21198) // 显示串口数据
+
+
+#define HOT_AREA_MAX     10    // 加热区域个数
+#define COOL_AREA_MAX   3    //冷却区域个数
+#define AREA_MAX   13    // 总区域个数
+#define READ_MAX  50
+
+enum eMacAddrID// 机器号
+{
+	MacAddrStart,
+	MacAddr_1,
+	MacAddr_2,
+	MacAddr_3,
+	MacAddrEnd
+};
+
+enum eSendCmdID// 发送03读取指令
+{
+	SendCmdID_Start=0,
+	ReadPV_Mac1,// 读取1号机的1~4路的当前温度
+	ReadPV_Mac2,// 读取2号机的1~4路的当前温度
+	ReadPV_Mac3,// 读取3号机的1~4路的当前温度
+
+	ReadSP_Mac1,// 读取设定温度
+	ReadSP_Mac2,//
+	ReadSP_Mac3,//
+
+	ReadSC_Mac1,// 读取补偿温度
+	ReadSC_Mac2,//
+	ReadSC_Mac3,//
+};
+
+enum eSetCmdID// 发送06设置指令
+{
+	Set_Mac1_SP1,// 设定温度1号机
+	Set_Mac1_SP2,//
+	Set_Mac1_SP3,//
+	Set_Mac1_SP4,//
+
+	Set_Mac2_SP1,// 设定温度2号机
+	Set_Mac2_SP2,//
+	Set_Mac2_SP3,//
+	Set_Mac2_SP4,//
+
+	Set_Mac3_SP1,// 设定温度3号机
+	Set_Mac3_SP2,//
+	Set_Mac3_SP3,//
+	Set_Mac3_SP4,//
+
+	Set_Mac1_SC1,// 补偿温度1号机
+	Set_Mac1_SC2,//
+	Set_Mac1_SC3,//
+	Set_Mac1_SC4,//
+
+	Set_Mac2_SC1,// 补偿温度2号机
+	Set_Mac2_SC2,//
+	Set_Mac2_SC3,//
+	Set_Mac2_SC4,//
+
+	Set_Mac3_SC1,// 补偿温度3号机
+	Set_Mac3_SC2,//
+	Set_Mac3_SC3,//
+	Set_Mac3_SC4,//
+};
+
+enum eFirstAddrID// 起始地址
+{
+	PV1_Addr = 0x00,// 当前温度
+	PV2_Addr,
+	PV3_Addr,
+	PV4_Addr,
+
+	SP1_Addr = 0x0C,// 设定温度
+	SP2_Addr,
+	SP3_Addr,
+	SP4_Addr,
+
+	SC1_Addr = 0x36,// 补偿温度
+	SC2_Addr,
+	SC3_Addr,
+	SC4_Addr,
+	FirstAddrEnd
+};
+
+enum StripStatus
+{
+	eNoStrip,// 没料
+	eAutoReady,// 有料
+	eManualReady,// 手动放料
+	StripStatusEnd
+};
+
+
+
+struct HotArea
+{
+	double dCurT;// 当前温度
+	double dSetT;// 设定温度
+	double dOffsetT;// 补偿温度
+	double dMaxT;// 最大温度
+	double dMinT;// 最小温度
+	int nAt;// 自镇定状态
+	int nStatus;// 料片状态
+
+	HotArea()
+	{
+		
+		dCurT = 0.0;
+		dSetT = 0.0;
+		dOffsetT = 0.0;
+		dMaxT = 0.0;
+		dMinT = 0.0;
+		nAt = 0;
+		nStatus = 0;
+	}
+};
+
+class OvenData
+{
+public:
+	OvenData();
+	~OvenData();
+
+	char * GetAppFolder();
+	int LoadConfig();
+	int SaveConfig();
+
+	void PushBack(int nStatus);// 炉温
+	int GetStatus(int nIndex);
+	double GetCurT(int nIndex);
+	double GetSetT(int nIndex);
+	double GetOffSetT(int nIndex);
+	void SetStauts(int id, int nStatus);
+	void EmptyStatus();
+
+private:
+	HotArea m_HotAreas[AREA_MAX];
+	char m_szExePath[MAX_PATH];// 最后带'\'
+
+//串口相关代码-------------------------------------------------------------------------------------
+public:
+	BOOL OpenPort(int nPort, int nBuad = CBR_9600);// 打开串口
+	void ClosePort();// 关闭串口
+
+	void SetWnd(HWND hWnd);// 更新指定窗口
+	BOOL IsOpen();// 串口是否已打开
+	void PauseSend(BOOL bPause);// 暂停自动发送消息
+	void SendVecClear() { m_vecSendID.clear(); }// 清空发送队列
+	void PushbackCmd(eSendCmdID id);// 将发送命令加入发送队列
+
+	BOOL SendSetCmd(eSetCmdID id, double dValue);// 发送设定命令
+
+private:
+	void SerialWriteThread();
+	static void CallSerialWriteThread(LPVOID lpParameter);// 写串口-线程
+	
+	void SerialReadThread();
+	static void CallSerialReadThread(LPVOID lpParameter);// 读串口-线程
+
+	BOOL SendReadCmd(eSendCmdID id);// id 发送指令,详见枚举eSendCmdID
+	BOOL WriteData(UCHAR* pMsg, DWORD dLen);// 写串口
+	void InvertUint8(unsigned char* dBuf, unsigned char* srcBuf);
+	void InvertUint16(unsigned short* dBuf, unsigned short* srcBuf);
+	USHORT ModebusCRC16(PUCHAR puchMsg, int usDataLen);// 计算CRC16值
+
+	UCHAR GetUshortLo(USHORT uShorSrc);
+
+	UCHAR GetUshortHi(USHORT uShorSrc);
+
+	USHORT MakeUshort(UCHAR uchHi, UCHAR uchLo);
+
+	double GetDoubleData(UCHAR uchHi, UCHAR uchLo);
+	USHORT DoubleToUsh(double dValue);
+
+private:
+	UCHAR m_ReadBuf[FILENAME_MAX];
+	DWORD m_dwNumOfBytesRead;
+	USHORT m_uStartAddrID;// 发送消息中的起始地址
+	vector <eSendCmdID> m_vecSendID;
+
+private:
+	HANDLE m_hWriteEvent;// 写串口事件句柄
+	HANDLE m_hComm;// 串口句柄
+	HANDLE m_hSerialReadThread; // 读串口数据线程
+	HANDLE m_hSerialWriteThread; // 写串口数据线程
+
+	HWND m_hWnd;
+	BOOL m_bStop; // 读串口数据线程退出标志
+	BOOL m_bPauseSend;// 暂停发送
+};
+
+extern OvenData g_OvenData;
+
+#endif//_OVEN_DATA_H_
+

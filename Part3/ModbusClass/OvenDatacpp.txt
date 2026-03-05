@@ -1,0 +1,819 @@
+#include "stdafx.h"
+#include "OvenData.h"
+
+OvenData g_OvenData;
+
+OvenData::OvenData()
+{
+	memset(m_szExePath, 0, sizeof(m_szExePath));
+	GetAppFolder();
+	m_hComm = INVALID_HANDLE_VALUE;
+	m_hSerialReadThread = NULL;
+	m_hSerialWriteThread = NULL;
+	m_hWnd = NULL;
+	m_bStop = FALSE;
+	m_bPauseSend = FALSE;
+	m_uStartAddrID = 0xff;
+	m_hWriteEvent = NULL;// 写串口事件
+	m_vecSendID.clear();
+	
+}
+OvenData::~OvenData()
+{
+	ClosePort();
+}
+
+char* OvenData::GetAppFolder()
+{
+	char szExePath[MAX_PATH];
+	::GetModuleFileName(NULL, szExePath, MAX_PATH);
+	char szDriveName[4];
+	char szSubDir[MAX_PATH];
+	char szFileName[MAX_PATH];
+	char szExternInfo[MAX_PATH];
+	_splitpath_s(szExePath, szDriveName, szSubDir, szFileName, szExternInfo);
+	
+	memset(m_szExePath, 0, sizeof(m_szExePath));
+	sprintf_s(m_szExePath, "%s%sConfig\\Oven.dat", szDriveName, szSubDir);
+	return m_szExePath;
+}
+
+int OvenData::LoadConfig()
+{
+	FILE* pFile;
+	char name[255];
+	sprintf_s(name, "%s", m_szExePath);
+	fopen_s(&pFile, name, "rb");
+	if (!pFile)
+		return 1;
+
+	
+	for (int i = 0; i < AREA_MAX; i++)
+	{
+		HotArea tmpPfParam;
+		fread(&(tmpPfParam), sizeof(HotArea), 1, pFile);
+		m_HotAreas[i] = tmpPfParam;
+	}
+	fclose(pFile);
+	return 1;
+}
+
+int OvenData::SaveConfig()
+{
+	char name[255];
+	FILE* pFile;
+	sprintf_s(name, "%s", m_szExePath);
+	fopen_s(&pFile, name, "wb");
+	if (!pFile)
+		return 1;
+
+	for (int i = 0; i < AREA_MAX; i++)
+	{
+		HotArea tmpPfParam = m_HotAreas[i];
+		fwrite(&(tmpPfParam), sizeof(HotArea), 1, pFile);
+	}
+	fclose(pFile);
+
+	return 1;
+}
+
+void OvenData::PushBack(int nStatus)
+{
+	for (size_t i = 1; i < AREA_MAX; i++)
+	{
+		m_HotAreas[AREA_MAX - i].nStatus = m_HotAreas[AREA_MAX - i - 1].nStatus;
+	}
+	m_HotAreas[0].nStatus = nStatus;
+}
+
+double OvenData::GetCurT(int nIndex)
+{
+	if (nIndex > HOT_AREA_MAX || nIndex < 0)
+	{
+		return 0;
+	}
+	return m_HotAreas[nIndex].dCurT;
+}
+
+double OvenData::GetSetT(int nIndex)
+{
+	if (nIndex > HOT_AREA_MAX || nIndex < 0)
+	{
+		return 0;
+	}
+	return m_HotAreas[nIndex].dSetT;
+}
+
+double OvenData::GetOffSetT(int nIndex)
+{
+	if (nIndex > HOT_AREA_MAX || nIndex < 0)
+	{
+		return 0;
+	}
+	return m_HotAreas[nIndex].dOffsetT;
+}
+
+int OvenData::GetStatus(int nIndex)
+{
+	if (nIndex > AREA_MAX || nIndex <0)
+	{
+		return 0;
+	}
+	return m_HotAreas[nIndex].nStatus;
+}
+
+void OvenData::SetStauts(int id, int nStatus)
+{
+	if (id > AREA_MAX || id < 0)
+	{
+		return ;
+	}
+	m_HotAreas[id].nStatus = nStatus;
+}
+
+void OvenData::EmptyStatus()
+{
+	for (size_t i = 0; i < AREA_MAX; i++)
+	{
+		m_HotAreas[i].nStatus = 0;
+	}
+}
+
+//-------------------------------------------------------------------------------------------------------------------------------------
+void OvenData::SetWnd(HWND hWnd)
+{
+	m_hWnd = hWnd;
+}
+
+void OvenData::InvertUint8(unsigned char* dBuf, unsigned char* srcBuf)
+{
+	int i;
+	unsigned char tmp[4];
+	tmp[0] = 0;
+	for (i = 0; i < 8; i++)
+	{
+		if (srcBuf[0] & (1 << i))
+			tmp[0] |= 1 << (7 - i);
+	}
+	dBuf[0] = tmp[0];
+
+}
+
+void OvenData::InvertUint16(unsigned short* dBuf, unsigned short* srcBuf)
+{
+	int i;
+	unsigned short tmp[4];
+	tmp[0] = 0;
+	for (i = 0; i < 16; i++)
+	{
+		if (srcBuf[0] & (1 << i))
+			tmp[0] |= 1 << (15 - i);
+	}
+	dBuf[0] = tmp[0];
+}
+
+USHORT OvenData::ModebusCRC16(PUCHAR puchMsg, int usDataLen)
+{
+	unsigned short wCRCin = 0xFFFF;
+	unsigned short wCPoly = 0x8005;
+	unsigned char wChar = 0;
+
+	while (usDataLen--)
+	{
+		wChar = *(puchMsg++);
+		InvertUint8(&wChar, &wChar);
+		wCRCin ^= (wChar << 8);
+		for (int i = 0; i < 8; i++)
+		{
+			if (wCRCin & 0x8000)
+				wCRCin = (wCRCin << 1) ^ wCPoly;
+			else
+				wCRCin = wCRCin << 1;
+		}
+	}
+	InvertUint16(&wCRCin, &wCRCin);
+	return (wCRCin);
+}
+
+UCHAR OvenData::GetUshortHi(USHORT uShorSrc)
+{
+	UCHAR uch = uShorSrc >> 8;
+	return uch;
+}
+
+UCHAR OvenData::GetUshortLo(USHORT uShorSrc)
+{
+	UCHAR uch = uShorSrc & 0xff;// 与运算，去掉高8位
+	return uch;
+}
+
+USHORT OvenData::MakeUshort(UCHAR uchHi, UCHAR uchLo)
+{
+	USHORT ush = 0;
+	ush = uchHi << 8 | uchLo;
+	return ush;
+}
+
+double OvenData::GetDoubleData(UCHAR uchHi, UCHAR uchLo)
+{
+	double dRet = 0;
+	USHORT uTemp = MakeUshort(uchHi, uchLo);
+	if (0xEF < uchHi)
+	{
+		uTemp -= 1;
+		uTemp = ~uTemp;
+		dRet = -uTemp;
+	}
+	else
+	{
+		dRet = uTemp;
+	}
+	
+	return (dRet * 0.1);
+}
+
+USHORT OvenData::DoubleToUsh(double dValue)
+{
+	SHORT nGet = (SHORT)dValue;
+	USHORT uValue = 0;
+	if (nGet < 0)
+	{
+		uValue = abs(nGet);
+		uValue = ~uValue;
+		uValue += 1;
+	}
+	else
+	{
+		uValue = USHORT(nGet);
+	}
+	return uValue;
+}
+
+
+BOOL OvenData::IsOpen()
+{
+	if (m_hComm == INVALID_HANDLE_VALUE)
+	{
+		return FALSE;
+	}
+	return TRUE;
+}
+
+void OvenData::ClosePort()
+{
+	m_bStop = TRUE;
+	PauseSend(TRUE);
+	if (m_hComm != INVALID_HANDLE_VALUE)
+	{
+		Sleep(100);
+		CloseHandle(m_hSerialReadThread);
+		CloseHandle(m_hSerialWriteThread);
+
+		CloseHandle(m_hComm);
+		CloseHandle(m_hWriteEvent);
+		m_hSerialReadThread = NULL;
+		m_hSerialWriteThread = NULL;
+		m_hComm = INVALID_HANDLE_VALUE;
+		m_hWriteEvent = NULL;
+	}
+}
+
+
+BOOL OvenData::OpenPort(int nPort, int nBuad)
+{
+	if (m_hComm != INVALID_HANDLE_VALUE)
+	{
+		ClosePort();
+	}
+
+	
+
+	char chPort[100];
+	memset(chPort, 0, 20);
+	sprintf_s(chPort, _T("COM%d:"), nPort);
+
+	m_hComm = CreateFileA(chPort, GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, 0/*FILE_FLAG_OVERLAPPED*/, NULL);
+
+	if (m_hComm == INVALID_HANDLE_VALUE)
+	{
+		return FALSE;
+	}
+	else
+	{
+		//RETAILMSG(1, (TEXT("CTSPSerialPort::Init() - Create success!!\r\n")));
+		//MessageBox(NULL,"Create success",NULL,NULL);
+	}
+
+	COMMTIMEOUTS  CommTimeouts;
+	CommTimeouts.ReadIntervalTimeout = 0;// 读间隔超时。 接收时，两字符间最大的时延。
+	CommTimeouts.ReadTotalTimeoutMultiplier = 20;// 读时间系数。 读取每字节的超时。
+	CommTimeouts.ReadTotalTimeoutConstant = 20;
+	CommTimeouts.WriteTotalTimeoutMultiplier = 20;//设定写超时
+	CommTimeouts.WriteTotalTimeoutConstant = 50;
+	SetCommTimeouts(m_hComm, &CommTimeouts);
+
+
+	::SetupComm(m_hComm, 1024, 1024);
+	DCB dcbTmp;
+	memset(&dcbTmp, 0, sizeof(dcbTmp));
+	::GetCommState(m_hComm, &dcbTmp);
+
+	dcbTmp.BaudRate = CBR_9600;
+	dcbTmp.ByteSize = 8;//数据位
+	dcbTmp.Parity = NOPARITY;//无校验
+	dcbTmp.StopBits = ONESTOPBIT;//1停止位
+	dcbTmp.fParity = FALSE;//是否奇偶校验
+	dcbTmp.fBinary = TRUE;//是否允许传二进制
+
+	::SetCommState(m_hComm, &dcbTmp);
+	::SetCommMask(m_hComm, EV_RXCHAR);   // 只接收字符
+	::PurgeComm(m_hComm, PURGE_RXCLEAR);
+
+
+	m_bStop = FALSE;
+	PauseSend(FALSE);
+	m_hWriteEvent = CreateEvent(NULL, TRUE, TRUE, NULL);// 写串口事件
+	m_hSerialReadThread = ::CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)CallSerialReadThread, this, 0, NULL);
+	m_hSerialWriteThread = ::CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)CallSerialWriteThread, this, 0, NULL);
+	
+	return TRUE;
+}
+
+void OvenData::CallSerialWriteThread(LPVOID lpParameter)
+{
+	OvenData* pOvenData = (OvenData*)lpParameter;
+	if (pOvenData != NULL)
+	{
+		pOvenData->SerialWriteThread();
+	}
+}
+
+void OvenData::CallSerialReadThread(LPVOID lpParameter)
+{
+	OvenData* pOvenData = (OvenData*)lpParameter;
+	if (pOvenData != NULL)
+	{
+		pOvenData->SerialReadThread();
+	}
+}
+
+BOOL OvenData::SendSetCmd(eSetCmdID id, double dValue)// 发送设定命令
+{
+	if (m_hComm == INVALID_HANDLE_VALUE)
+	{
+		return FALSE;
+	}
+
+	USHORT uValue = DoubleToUsh(dValue);
+
+	UCHAR sendBuf[50] = { 0 };
+	sendBuf[1] = 0x06;//06指令
+	sendBuf[4] = GetUshortHi(uValue);
+	sendBuf[5] = GetUshortLo(uValue);
+	int nLen = 0;
+
+	switch (id)
+	{
+	case Set_Mac1_SP1:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP1_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac1_SP2:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP2_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac1_SP3:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP3_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac1_SP4:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP4_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+
+	case Set_Mac2_SP1:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP1_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac2_SP2:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP2_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac2_SP3:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP3_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac2_SP4:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP4_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+
+	case Set_Mac3_SP1:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP1_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac3_SP2:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP2_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac3_SP3:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP3_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac3_SP4:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP4_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+
+	// 补偿温度---------------------------------------------------------------
+	case Set_Mac1_SC1:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC1_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac1_SC2:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC2_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac1_SC3:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC3_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac1_SC4:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC4_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+
+	case Set_Mac2_SC1:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC1_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac2_SC2:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP2_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac2_SC3:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC3_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac2_SC4:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC4_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+
+	case Set_Mac3_SC1:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC1_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac3_SC2:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC2_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac3_SC3:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC3_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+	case Set_Mac3_SC4:// 设置1号机的1温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC4_Addr;// 第一路温度起始值
+		nLen = 6;
+		break;
+
+
+	default:
+		break;
+	}
+
+
+	if (nLen > 3)
+	{
+		return WriteData(sendBuf, nLen);
+	}
+
+	return FALSE;
+}
+
+BOOL OvenData::SendReadCmd(eSendCmdID id)// id 发送03读取指令
+{
+	if (m_hComm == INVALID_HANDLE_VALUE)
+	{
+		return FALSE;
+	}
+
+	UCHAR sendBuf[50] = { 0 };
+	int nLen = 0;
+
+	switch (id)
+	{
+	case ReadPV_Mac1:// 读取1号机的1~4路的当前温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = PV1_Addr;// 第一路当前温度起始值
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	case ReadPV_Mac2:// 读取2号机的1~4路的当前温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = PV1_Addr;// 第一路当前温度起始值
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	case ReadPV_Mac3:// 读取3号机的1~4路的当前温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = PV1_Addr;// 第一路当前温度起始值
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	case ReadSP_Mac1:// 读取1号机设定温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP1_Addr;// 第一路设定温度起始值
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	case ReadSP_Mac2:// 读取2号机设定温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP1_Addr;// 第一路设定温度起始值
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	case ReadSP_Mac3:// 读取3号机设定温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SP1_Addr;// 第一路设定温度起始值
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	case ReadSC_Mac1:// 读取1号机补偿温度
+		sendBuf[0] = MacAddr_1;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC1_Addr;// 第一路起始地址
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	case ReadSC_Mac2:// 读取2号机补偿温度
+		sendBuf[0] = MacAddr_2;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC1_Addr;// 第一路起始地址
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	case ReadSC_Mac3:// 读取3号机补偿温度
+		sendBuf[0] = MacAddr_3;
+		sendBuf[1] = 0x03;
+		sendBuf[2] = 0x00;
+		sendBuf[3] = SC1_Addr;// 第一路起始地址
+		sendBuf[4] = 0x00;
+		sendBuf[5] = 0x04;//读取4个地址的值
+		nLen = 6;
+		break;
+	default:
+		break;
+	}
+
+	if (nLen > 3)
+	{
+		return WriteData(sendBuf, nLen);
+	}
+	
+	return FALSE;
+}
+
+BOOL OvenData::WriteData(UCHAR* pMsg, DWORD dLen)
+{
+	if (m_hComm == INVALID_HANDLE_VALUE)
+	{
+		return FALSE;
+	}
+
+	DWORD dWriteLen = 0;
+	UCHAR sendBuf[100] = { 0 };
+	for (size_t i = 0; i < dLen; i++)
+	{
+		sendBuf[i] = pMsg[i];
+	}
+	dWriteLen = dLen;
+	USHORT uCRC16 = ModebusCRC16(sendBuf, dWriteLen);
+	sendBuf[dWriteLen] = GetUshortLo(uCRC16);
+	dWriteLen++;
+	sendBuf[dWriteLen] = GetUshortHi(uCRC16);
+	dWriteLen++;
+	m_uStartAddrID = sendBuf[2] << 8 | sendBuf[3];
+
+	//g_Log.LogShow("写入地址 = %d", m_uStartAddrID);
+	DWORD dwNumOfBytesWriten;
+	PurgeComm(m_hComm, PURGE_TXABORT | PURGE_RXABORT | PURGE_TXCLEAR | PURGE_RXCLEAR);
+
+	BOOL bWriteStat = ::WriteFile(m_hComm, sendBuf, dWriteLen, &dwNumOfBytesWriten, NULL); //发送数据到串口
+	if (!bWriteStat)
+	{
+		SetEvent(m_hWriteEvent);
+		PurgeComm(m_hComm, PURGE_RXCLEAR | PURGE_RXABORT);
+	}
+
+	return bWriteStat;
+}
+
+void  OvenData::PushbackCmd(eSendCmdID id)
+{
+	if (m_hComm != INVALID_HANDLE_VALUE && !m_bPauseSend)
+	{
+		m_vecSendID.push_back(id);
+	}
+}
+
+// 暂停自动发送消息
+void  OvenData::PauseSend(BOOL bPause)
+{
+	m_bPauseSend = bPause;
+	m_vecSendID.clear();
+}
+
+void OvenData::SerialWriteThread()
+{
+	while (!m_bStop)
+	{
+		if (!m_vecSendID.empty() && !m_bPauseSend)
+		{
+			eSendCmdID id = m_vecSendID[0];
+			m_vecSendID.erase(m_vecSendID.begin());
+			if (SendReadCmd(id))
+			{
+				WaitForSingleObject(m_hWriteEvent, 300);// 超时等待
+				ResetEvent(m_hWriteEvent);
+			}
+		}
+		else
+		{
+			Sleep(10);
+		}
+	}
+}
+
+void OvenData::SerialReadThread()
+{
+	BOOL bReadStat = FALSE;
+	UCHAR revChar = 0xff, dataLenth = 0;
+	DWORD dwCommStatus = 0;
+	DWORD dwNumOfBytesRead = 0;
+	UCHAR uRevBuf[READ_MAX] = { 0 };
+
+	while (!m_bStop)
+	{
+		Sleep(50);
+		memset(m_ReadBuf, 0, sizeof(m_ReadBuf));
+		memset(uRevBuf, 0, sizeof(uRevBuf));
+		m_dwNumOfBytesRead = 0;
+		revChar = 0xff;
+		if (!ReadFile(m_hComm, &revChar, 1, &dwNumOfBytesRead, NULL) || dwNumOfBytesRead <= 0)
+		{
+			//MessageBox(NULL, "无响应数据", "错误", MB_ICONERROR);
+			continue;
+		}
+
+		m_ReadBuf[0] = revChar;//机器号
+		m_dwNumOfBytesRead++;
+		if (revChar > MacAddrStart && revChar < MacAddrEnd)// 机器号（模块地址）----1、2、3、4有效
+		{
+			bReadStat = ::ReadFile(m_hComm, &revChar, 1, &dwNumOfBytesRead, NULL);
+			if (bReadStat)
+			{
+				m_dwNumOfBytesRead++;
+				m_ReadBuf[1] = revChar;//读或取标志
+				if (0x03 == m_ReadBuf[1])//0x03,只接收读指令的数据
+				{
+					bReadStat = ::ReadFile(m_hComm, &revChar, 1, &dwNumOfBytesRead, NULL);
+					if (bReadStat)
+					{
+						m_dwNumOfBytesRead++;
+						m_ReadBuf[2] = revChar; //数据长度
+						dataLenth = revChar + 2;
+						bReadStat = ::ReadFile(m_hComm, m_ReadBuf+ m_dwNumOfBytesRead, dataLenth, &dwNumOfBytesRead, NULL);
+						if (bReadStat && dwNumOfBytesRead == dataLenth)
+						{
+							m_dwNumOfBytesRead += dataLenth;
+							//CRC16验证
+							if (ModebusCRC16(m_ReadBuf, m_dwNumOfBytesRead - 2) == MakeUshort(m_ReadBuf[m_dwNumOfBytesRead - 1], m_ReadBuf[m_dwNumOfBytesRead - 2]))
+							{
+								int nMacId = (m_ReadBuf[0] - 1) * 4;// 由机器号决定哪组数据
+								//g_Log.LogShow2("Read id = %d", m_uStartAddrID);
+								switch (m_uStartAddrID)
+								{
+								case PV1_Addr://  第一路当前温度
+								{
+									if (8 == m_ReadBuf[2])
+									{
+										m_HotAreas[0 + nMacId].dCurT = GetDoubleData(m_ReadBuf[3], m_ReadBuf[4]);// PV1 第1路当前温度
+										m_HotAreas[1 + nMacId].dCurT = GetDoubleData(m_ReadBuf[5], m_ReadBuf[6]);// PV2 第2路当前温度
+										m_HotAreas[2 + nMacId].dCurT = GetDoubleData(m_ReadBuf[7], m_ReadBuf[8]);// PV3 第3路当前温度
+										m_HotAreas[3 + nMacId].dCurT = GetDoubleData(m_ReadBuf[9], m_ReadBuf[10]);// PV4 第4路当前温度
+									}
+								}
+								break;
+								case SP1_Addr://  第一路设定温度
+								{
+									if (8 == m_ReadBuf[2])
+									{
+										m_HotAreas[0 + nMacId].dSetT = GetDoubleData(m_ReadBuf[3], m_ReadBuf[4]);// SP1 第1路设定温度
+										m_HotAreas[1 + nMacId].dSetT = GetDoubleData(m_ReadBuf[5], m_ReadBuf[6]);// SP2 第2路设定温度
+										m_HotAreas[2 + nMacId].dSetT = GetDoubleData(m_ReadBuf[7], m_ReadBuf[8]);// SP3 第3路设定温度
+										m_HotAreas[3 + nMacId].dSetT = GetDoubleData(m_ReadBuf[9], m_ReadBuf[10]);// SP4 第4路设定温度
+									}
+								}
+								break;
+								case SC1_Addr://  第一路补偿温度
+								{
+									if (8 == m_ReadBuf[2])
+									{
+										m_HotAreas[0 + nMacId].dOffsetT = GetDoubleData(m_ReadBuf[3], m_ReadBuf[4]);// SC1 第1路补偿温度
+										m_HotAreas[1 + nMacId].dOffsetT = GetDoubleData(m_ReadBuf[5], m_ReadBuf[6]);// SC2 第2路补偿温度
+										m_HotAreas[2 + nMacId].dOffsetT = GetDoubleData(m_ReadBuf[7], m_ReadBuf[8]);// SC3 第3路补偿温度
+										m_HotAreas[3 + nMacId].dOffsetT = GetDoubleData(m_ReadBuf[9], m_ReadBuf[10]);// SC4 第4路补偿温度
+									}
+								}
+								break;
+								default:
+									break;
+								}
+								if (m_hWnd != NULL && m_dwNumOfBytesRead > 5)
+								{
+									::PostMessage(m_hWnd, WM_USER_SHOW_UART_DATA, m_dwNumOfBytesRead, 0);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// 清空缓冲区
+		PurgeComm(m_hComm, PURGE_TXABORT | PURGE_RXABORT | PURGE_TXCLEAR | PURGE_RXCLEAR);
+		//Sleep(500);
+		SetEvent(m_hWriteEvent);// 可以写数据了
+	}
+}
+

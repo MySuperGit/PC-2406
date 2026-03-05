@@ -1,0 +1,433 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <SccProjectName />
+    <SccLocalPath />
+    <Keyword>MFCProj</Keyword>
+    <ProjectGuid>{319C40A6-AF9A-4C27-92FB-E3A45D37DBA5}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v100</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v100</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.Cpp.UpgradeFromVC60.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.Cpp.UpgradeFromVC60.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)Debug3\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+    <TargetName>Part3</TargetName>
+    <GenerateManifest>false</GenerateManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)Bt_Bin1\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <EmbedManifest>false</EmbedManifest>
+    <TargetExt>.exe</TargetExt>
+    <TargetName>Para3.exe</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <FunctionLevelLinking>false</FunctionLevelLinking>
+      <Optimization>Disabled</Optimization>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>..\Debug3\</AssemblerListingLocation>
+      <BrowseInformation>true</BrowseInformation>
+      <PrecompiledHeaderOutputFile>..\Debug3\TL_Bond.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ObjectFileName>..\Debug3\</ObjectFileName>
+      <ProgramDataBaseFileName>..\Debug3\</ProgramDataBaseFileName>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <AdditionalIncludeDirectories>.\;..\Module\Hmi;..\exh;..\Module\;..\Module\tools;..\Module\gui;..\Module\gui\ButtonSt;..\Module\gui\ColoredCombo;..\Module\gui\EnTabCtrl;..\Module\gui\QBufferDc;..\Module\gui\SmartEdit;.\bond;.\kernel;.\Lang;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <DisableSpecificWarnings>4244</DisableSpecificWarnings>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>copy ..\Debug3\*.exe ..\Bt_Bin3 /y
+</Command>
+    </PostBuildEvent>
+    <Midl>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <TypeLibraryName>.\Debug\IC_Bond.tlb</TypeLibraryName>
+      <MkTypLibCompatible>true</MkTypLibCompatible>
+      <TargetEnvironment>Win32</TargetEnvironment>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>.\Debug\IC_Bond.bsc</OutputFile>
+    </Bscmake>
+    <Link>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>..\exlib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <StringPooling>
+      </StringPooling>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <Optimization>Disabled</Optimization>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>.\Release\</AssemblerListingLocation>
+      <PrecompiledHeaderOutputFile>.\Release\IC_Bond.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ObjectFileName>.\Release\</ObjectFileName>
+      <ProgramDataBaseFileName>.\Release\</ProgramDataBaseFileName>
+      <AdditionalIncludeDirectories>.\hmi;..\exh;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+    </ClCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <Midl>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <TypeLibraryName>.\Release\IC_Bond.tlb</TypeLibraryName>
+      <MkTypLibCompatible>true</MkTypLibCompatible>
+      <TargetEnvironment>Win32</TargetEnvironment>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>.\Release\IC_Bond.bsc</OutputFile>
+    </Bscmake>
+    <Link>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <SubSystem>Windows</SubSystem>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>..\exlib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Module\GraphStatic.cpp" />
+    <ClCompile Include="..\Module\GUI\ButtonSt\BCMenu.cpp" />
+    <ClCompile Include="..\Module\GUI\ButtonSt\BkDialogST.cpp" />
+    <ClCompile Include="..\Module\GUI\ButtonSt\BtnST.cpp" />
+    <ClCompile Include="..\Module\GUI\ButtonSt\CeXDib.cpp" />
+    <ClCompile Include="..\Module\GUI\ButtonSt\HyperLink.cpp" />
+    <ClCompile Include="..\Module\GUI\ButtonSt\ShadeButtonST.cpp" />
+    <ClCompile Include="..\Module\GUI\ButtonSt\WinXPButtonST.cpp" />
+    <ClCompile Include="..\Module\GUI\ColoredCombo\ColoredCombo.cpp" />
+    <ClCompile Include="..\Module\GUI\ColoredCombo\ColoredEdit.cpp" />
+    <ClCompile Include="..\Module\GUI\ColoredCombo\ColoredEditInCombo.cpp" />
+    <ClCompile Include="..\Module\GUI\CustomSpinButton.cpp" />
+    <ClCompile Include="..\Module\GUI\CXListCtrl.cpp" />
+    <ClCompile Include="..\Module\GUI\EnTabCtrl\BaseTabCtrl.cpp" />
+    <ClCompile Include="..\Module\GUI\EnTabCtrl\EnTabCtrl.cpp" />
+    <ClCompile Include="..\Module\GUI\HeaderCtrlCl.cpp" />
+    <ClCompile Include="..\Module\GUI\MySmartEdit.cpp" />
+    <ClCompile Include="..\Module\GUI\QBufferDc\QBufferDC.cpp" />
+    <ClCompile Include="..\Module\GUI\SmartEdit\Sliders.cpp" />
+    <ClCompile Include="..\Module\GUI\SmartEdit\SmartEdit.cpp" />
+    <ClCompile Include="..\Module\Hmi\AutoRepeatButton.cpp" />
+    <ClCompile Include="..\Module\Hmi\ButtonEx.cpp" />
+    <ClCompile Include="..\Module\Hmi\DialogBaseEx.cpp" />
+    <ClCompile Include="..\Module\Hmi\DialogBasEx.cpp" />
+    <ClCompile Include="..\Module\Hmi\DialogBasExt.cpp" />
+    <ClCompile Include="..\Module\Hmi\IoCheckButton.cpp" />
+    <ClCompile Include="..\Module\Hmi\IoLedStatic.cpp" />
+    <ClCompile Include="..\Module\Hmi\JogButton.cpp" />
+    <ClCompile Include="..\Module\Hmi\MyColorBtn.cpp" />
+    <ClCompile Include="..\Module\Hmi\MyColorSmartEdit.cpp" />
+    <ClCompile Include="..\Module\Hmi\MyColorSpin.cpp" />
+    <ClCompile Include="..\Module\Hmi\MyDialogBar.cpp" />
+    <ClCompile Include="..\Module\Hmi\MyTabCtrl.cpp" />
+    <ClCompile Include="..\Module\Hmi\UPngButton.cpp" />
+    <ClCompile Include="..\Module\ProductionStats.cpp" />
+    <ClCompile Include="..\Module\Tools\cputimer.cpp" />
+    <ClCompile Include="..\Module\Tools\MiniDumper.cpp" />
+    <ClCompile Include="..\Module\Tools\MySocket.cpp" />
+    <ClCompile Include="..\Module\Tools\Takescreen.cpp" />
+    <ClCompile Include="04点胶台.cpp" />
+    <ClCompile Include="05点胶.cpp" />
+    <ClCompile Include="06点胶台出料.cpp" />
+    <ClCompile Include="07固晶台B.cpp" />
+    <ClCompile Include="08固晶台出料B.cpp" />
+    <ClCompile Include="11跳线台.cpp" />
+    <ClCompile Include="12切跳线.cpp" />
+    <ClCompile Include="13贴跳线.cpp" />
+    <ClCompile Include="14跳线台出料.cpp" />
+    <ClCompile Include="15烤炉进料.cpp" />
+    <ClCompile Include="16烤炉循环.cpp" />
+    <ClCompile Include="17烤炉出料.cpp" />
+    <ClCompile Include="18料盒出料.CPP" />
+    <ClCompile Include="AllAuto.cpp" />
+    <ClCompile Include="AllFlag.cpp" />
+    <ClCompile Include="02固晶台A.cpp" />
+    <ClCompile Include="01下片取料.cpp" />
+    <ClCompile Include="03固晶台出料A.cpp" />
+    <ClCompile Include="allwork.cpp" />
+    <ClCompile Include="BaseModule.cpp" />
+    <ClCompile Include="bond\001AutoWh_A.cpp" />
+    <ClCompile Include="bond\002AutoDb_A.cpp" />
+    <ClCompile Include="bond\003AutoWf_A.cpp" />
+    <ClCompile Include="bond\004AutoWh_B.cpp" />
+    <ClCompile Include="bond\005AutoDb_B.cpp" />
+    <ClCompile Include="bond\006AutoWf_B.cpp" />
+    <ClCompile Include="DialogKeybd.cpp" />
+    <ClCompile Include="DialogKeybdT.cpp" />
+    <ClCompile Include="DlgDiagMtrBse.cpp" />
+    <ClCompile Include="DlgFileprg.cpp" />
+    <ClCompile Include="DlgLogIn.cpp" />
+    <ClCompile Include="DlgMainBondWnd.cpp" />
+    <ClCompile Include="DlgMainUiBond.cpp" />
+    <ClCompile Include="DlgMainUiDebug.cpp" />
+    <ClCompile Include="DlgMainUiDiag.cpp" />
+    <ClCompile Include="DlgMainUiLog.cpp" />
+    <ClCompile Include="DlgMainUiOven.cpp" />
+    <ClCompile Include="DlgMainUIPara.cpp" />
+    <ClCompile Include="DlgMainUiPrg.cpp" />
+    <ClCompile Include="DlgMainUiSys.cpp" />
+    <ClCompile Include="DlgManualAlg.cpp" />
+    <ClCompile Include="DlgMsgBox.cpp" />
+    <ClCompile Include="DlgMsgBox2.cpp" />
+    <ClCompile Include="DlgPrgName.cpp" />
+    <ClCompile Include="DlgSaveAs.cpp" />
+    <ClCompile Include="DlgSysBdTab.cpp" />
+    <ClCompile Include="DlgSysEpRc.cpp" />
+    <ClCompile Include="DlgSysListenSw.cpp" />
+    <ClCompile Include="DlgSysOven.cpp" />
+    <ClCompile Include="DlgSysTime.cpp" />
+    <ClCompile Include="DlgSysTmpCfg.cpp" />
+    <ClCompile Include="DlgUiDiagMtrGeneral.cpp" />
+    <ClCompile Include="DlgUiDiagMtrIO.cpp" />
+    <ClCompile Include="DlgUiJogMvTo.cpp" />
+    <ClCompile Include="DlgUIMtrIOPwm.cpp" />
+    <ClCompile Include="DlgUIParaDelay.cpp" />
+    <ClCompile Include="DlgUIParaPick.cpp" />
+    <ClCompile Include="DlgUiPrgEdt1.cpp" />
+    <ClCompile Include="DlgUiPrgWf1.cpp" />
+    <ClCompile Include="DlgUiPrgWfR.cpp" />
+    <ClCompile Include="DlgUiSysDnPk.cpp" />
+    <ClCompile Include="DlgUiSysInspect.cpp" />
+    <ClCompile Include="DlgUiSysRc.cpp" />
+    <ClCompile Include="IC_Bond.cpp" />
+    <ClCompile Include="kernel\CInspectData.cpp" />
+    <ClCompile Include="kernel\globalobj.cpp" />
+    <ClCompile Include="kernel\MachineData.cpp" />
+    <ClCompile Include="kernel\progdata.cpp" />
+    <ClCompile Include="kernel\sysdata.cpp" />
+    <ClCompile Include="Lang\CShareMemory.cpp" />
+    <ClCompile Include="Lang\LangId.cpp" />
+    <ClCompile Include="Lang\Markup.cpp" />
+    <ClCompile Include="Log.cpp" />
+    <ClCompile Include="LogIn.cpp" />
+    <ClCompile Include="PointF.cpp" />
+    <ClCompile Include="PrgEpcDlg.cpp" />
+    <ClCompile Include="StdAfx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">stdafx.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="Algthms.cpp" />
+    <ClCompile Include="CIniRead.cpp" />
+    <ClCompile Include="g_Func.cpp" />
+    <ClCompile Include="UserMsgBox.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\exh\ImageView.h" />
+    <ClInclude Include="..\exh\ins.h" />
+    <ClInclude Include="..\exh\Inspect_C.h" />
+    <ClInclude Include="..\exh\sdata.h" />
+    <ClInclude Include="..\exh\tools.h" />
+    <ClInclude Include="..\Module\GraphStatic.h" />
+    <ClInclude Include="..\Module\GUI\ButtonSt\BCMenu.h" />
+    <ClInclude Include="..\Module\GUI\ButtonSt\BkDialogST.h" />
+    <ClInclude Include="..\Module\GUI\ButtonSt\BtnST.h" />
+    <ClInclude Include="..\Module\GUI\ButtonSt\CeXDib.h" />
+    <ClInclude Include="..\Module\GUI\ButtonSt\HyperLink.h" />
+    <ClInclude Include="..\Module\GUI\ButtonSt\ShadeButtonST.h" />
+    <ClInclude Include="..\Module\GUI\ButtonSt\WinXPButtonST.h" />
+    <ClInclude Include="..\Module\GUI\ColoredCombo\ColoredCombo.h" />
+    <ClInclude Include="..\Module\GUI\ColoredCombo\ColoredEdit.h" />
+    <ClInclude Include="..\Module\GUI\ColoredCombo\ColoredEditInCombo.h" />
+    <ClInclude Include="..\Module\GUI\CustomSpinButton.h" />
+    <ClInclude Include="..\Module\GUI\CXListCtrl.h" />
+    <ClInclude Include="..\Module\GUI\EnTabCtrl\BaseTabCtrl.h" />
+    <ClInclude Include="..\Module\GUI\EnTabCtrl\EnTabCtrl.h" />
+    <ClInclude Include="..\Module\GUI\HeaderCtrlCl.h" />
+    <ClInclude Include="..\Module\GUI\MySmartEdit.h" />
+    <ClInclude Include="..\Module\GUI\QBufferDc\QBufferDC.h" />
+    <ClInclude Include="..\Module\GUI\SmartEdit\Sliders.h" />
+    <ClInclude Include="..\Module\GUI\SmartEdit\SmartEdit.h" />
+    <ClInclude Include="..\Module\Hmi\AutoRepeatButton.h" />
+    <ClInclude Include="..\Module\Hmi\ButtonEx.h" />
+    <ClInclude Include="..\Module\Hmi\DialogBaseEx.h" />
+    <ClInclude Include="..\Module\Hmi\DialogBasEx.h" />
+    <ClInclude Include="..\Module\Hmi\DialogBasExt.h" />
+    <ClInclude Include="..\Module\Hmi\IoCheckButton.h" />
+    <ClInclude Include="..\Module\Hmi\IoLedStatic.h" />
+    <ClInclude Include="..\Module\Hmi\JogButton.h" />
+    <ClInclude Include="..\Module\Hmi\MyColorBtn.h" />
+    <ClInclude Include="..\Module\Hmi\MyColorSmartEdit.h" />
+    <ClInclude Include="..\Module\Hmi\MyColorSpin.h" />
+    <ClInclude Include="..\Module\Hmi\MyDialogBar.h" />
+    <ClInclude Include="..\Module\Hmi\MyTabCtrl.h" />
+    <ClInclude Include="..\Module\Hmi\UPngButton.h" />
+    <ClInclude Include="..\Module\ProductionStats.h" />
+    <ClInclude Include="..\Module\Tools\cputimer.h" />
+    <ClInclude Include="..\Module\Tools\MiniDumper.h" />
+    <ClInclude Include="..\Module\Tools\MySocket.h" />
+    <ClInclude Include="..\Module\Tools\Takescreen.h" />
+    <ClInclude Include="allwork.h" />
+    <ClInclude Include="DlgDiagMtrBse.h" />
+    <ClInclude Include="DlgLogIn.h" />
+    <ClInclude Include="DlgMainUiDebug.h" />
+    <ClInclude Include="DlgMainUiOven.h" />
+    <ClInclude Include="DlgMainUIPara.h" />
+    <ClInclude Include="DlgManualAlg.h" />
+    <ClInclude Include="DlgSysBdTab.h" />
+    <ClInclude Include="DlgSysEpRc.h" />
+    <ClInclude Include="DlgSysListenSw.h" />
+    <ClInclude Include="DlgSysOven.h" />
+    <ClInclude Include="DlgSysTmpCfg.h" />
+    <ClInclude Include="DlgUiDiagMtrGeneral.h" />
+    <ClInclude Include="DlgUiJogMvTo.h" />
+    <ClInclude Include="DlgUIParaDelay.h" />
+    <ClInclude Include="DlgUIParaPick.h" />
+    <ClInclude Include="DlgUiPrgWf1.h" />
+    <ClInclude Include="DlgUiPrgWfR.h" />
+    <ClInclude Include="DlgUiSysDnPk.h" />
+    <ClInclude Include="DlgUiSysInspect.h" />
+    <ClInclude Include="DlgUiSysRc.h" />
+    <ClInclude Include="IODefine.h" />
+    <ClInclude Include="kernel\CInspectData.h" />
+    <ClInclude Include="kernel\globalobj.h" />
+    <ClInclude Include="kernel\MachineData.h" />
+    <ClInclude Include="kernel\progdata.h" />
+    <ClInclude Include="kernel\sysdata.h" />
+    <ClInclude Include="Lang\CShareMemory.h" />
+    <ClInclude Include="Lang\LangId.h" />
+    <ClInclude Include="Lang\Markup.h" />
+    <ClInclude Include="Log.h" />
+    <ClInclude Include="LogIn.h" />
+    <ClInclude Include="PointF.h" />
+    <ClInclude Include="DialogKeybd.h" />
+    <ClInclude Include="DialogKeybdT.h" />
+    <ClInclude Include="DlgFileprg.h" />
+    <ClInclude Include="DlgMainBondWnd.h" />
+    <ClInclude Include="DlgMainUiBond.h" />
+    <ClInclude Include="DlgMainUiDiag.h" />
+    <ClInclude Include="DlgMainUiLog.h" />
+    <ClInclude Include="DlgMainUiPrg.h" />
+    <ClInclude Include="DlgMainUiSys.h" />
+    <ClInclude Include="DlgMsgBox.h" />
+    <ClInclude Include="DlgMsgBox2.h" />
+    <ClInclude Include="DlgPrgName.h" />
+    <ClInclude Include="DlgSaveAs.h" />
+    <ClInclude Include="DlgSysTime.h" />
+    <ClInclude Include="DlgUiDiagMtrIO.h" />
+    <ClInclude Include="DlgUIMtrIOPwm.h" />
+    <ClInclude Include="DlgUiPrgEdt1.h" />
+    <ClInclude Include="IC_Bond.h" />
+    <ClInclude Include="PrgEpcDlg.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="StdAfx.h" />
+    <ClInclude Include="Algthms.h" />
+    <ClInclude Include="CIniRead.h" />
+    <ClInclude Include="g_Func.h" />
+    <ClInclude Include="UserMsgBox.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="res\IC_Bond.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Bt_Bin1\LanguageXML\Chinese.xml">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="..\Bt_Bin1\LanguageXML\English.xml">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="..\res\Button1.bmp" />
+    <None Include="..\res\Button2.bmp" />
+    <None Include="..\res\Button3.bmp" />
+    <None Include="..\res\Button4.bmp" />
+    <None Include="..\res\ButtonRed.bmp" />
+    <None Include="..\res\IC_Bond.ico" />
+    <None Include="..\res\IC_BondDoc.ico" />
+    <None Include="..\res\StartDis.bmp" />
+    <None Include="..\res\StartHot.bmp" />
+    <None Include="..\res\StartNor.bmp" />
+    <None Include="..\res\StopDis.bmp" />
+    <None Include="..\res\StopHot.bmp" />
+    <None Include="..\res\StopNor.bmp" />
+    <None Include="..\res\Toolbar.bmp" />
+    <None Include="IC_Bond.rc2" />
+    <None Include="resource.hm" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="IC_Bond.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties RESOURCE_FILE="IC_Bond.rc" />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

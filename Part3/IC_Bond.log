@@ -1,0 +1,495 @@
+﻿生成启动时间为 2023/5/7 21:09:19。
+     1>项目“E:\_MyCode\VS10\part1\IC_Bond1\IC_Bond.vcxproj”在节点 2 上(build 个目标)。
+     1>C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Microsoft.CppBuild.targets(298,5): warning MSB8004: Intermediate 目录未以斜杠结尾。此生成实例将添加斜杠，因为必须有这个斜杠才能正确计算 Intermediate 目录。
+     1>C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Microsoft.CppBuild.targets(299,5): warning MSB8004: Output 目录未以斜杠结尾。此生成实例将添加斜杠，因为必须有这个斜杠才能正确计算 Output 目录。
+     1>InitializeBuildStatus:
+         正在对“.\IC_Bond.unsuccessfulbuild”执行 Touch 任务。
+       ClCompile:
+         E:\VisualStudio2010\Install\VC\bin\CL.exe /c /I.\hmi /I..\exh /Zi /nologo /W3 /WX- /Od /Ob1 /Oy- /D WIN32 /D NDEBUG /D _WINDOWS /D _VC80_UPGRADE=0x0600 /D _MBCS /D _AFXDLL /GF /Gm- /EHsc /MD /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Yc"stdafx.h" /Fp".\Release\IC_Bond.pch" /Fo".\Release\\" /Fd".\Release\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt StdAfx.cpp
+         StdAfx.cpp
+         _WIN32_WINNT not defined. Defaulting to _WIN32_WINNT_MAXVER (see WinSDKVer.h)
+     1>e:\_mycode\vs10\part1\ic_bond1\AllWork.h(269): warning C4091: “typedef ”: 没有声明变量时忽略“DPOINT”的左侧
+         E:\VisualStudio2010\Install\VC\bin\CL.exe /c /I.\hmi /I..\exh /Zi /nologo /W3 /WX- /Od /Ob1 /Oy- /D WIN32 /D NDEBUG /D _WINDOWS /D _VC80_UPGRADE=0x0600 /D _MBCS /D _AFXDLL /GF /Gm- /EHsc /MD /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Yu"stdafx.h" /Fp".\Release\IC_Bond.pch" /Fo".\Release\\" /Fd".\Release\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt "04点胶台.cpp" "05点胶.cpp" "06点胶台出料.cpp" AllAuto.cpp AllFlag.cpp "02固晶台.cpp" "01下片取料.cpp" "03固晶台出料.cpp" BaseModule.cpp bond\001Autodb_wh.cpp bond\002Autodb_db.cpp bond\003AutoDb_wf.cpp ButtonEx.cpp CXListCtrl.cpp DialogBaseEx.cpp DialogBasEx.cpp DialogBasExt.cpp DialogKeybd.cpp DialogKeybdT.cpp DlgDiagMtrBse.cpp DlgFileprg.cpp DlgLogIn.cpp DlgMainBondWnd.cpp DlgMainUiBond.cpp DlgMainUiDiag.cpp DlgMainUiLog.cpp DlgMainUIPara.cpp DlgMainUiPrg.cpp DlgMainUiSys.cpp DlgManualAlg.cpp DlgMsgBox.cpp DlgMsgBox2.cpp DlgPrgName.cpp DlgSaveAs.cpp DlgSysBdTab.cpp DlgSysEpRc.cpp DlgSysTime.cpp DlgUiDiagMtrGeneral.cpp DlgUiDiagMtrIO.cpp DlgUiJogMvTo.cpp DlgUIMtrIOPwm.cpp DlgUIParaDelay.cpp DlgUIParaPick.cpp DlgUiPrgEdt1.cpp DlgUiPrgWf1.cpp DlgUiSysDnPk.cpp DlgUiSysInspect.cpp HeaderCtrlCl.cpp hmi\AutoRepeatButton.cpp hmi\JogButton.cpp hmi\UPngButton.cpp IC_Bond.cpp kernel\CInspectData.cpp Log.cpp LogIn.cpp MachineData.cpp MODULE\gui\ButtonSt\BkDialogST.cpp MODULE\gui\ButtonSt\HyperLink.cpp MyDialogBar.cpp MySocket.cpp MyTabCtrl.cpp PointF.cpp PrgEpcDlg.cpp Algthms.cpp CIniRead.cpp g_Func.cpp hmi\IoCheckButton.cpp hmi\IoLedStatic.cpp hmi\MyColorBtn.cpp hmi\MyColorSmartEdit.cpp hmi\MyColorSpin.cpp MODULE\gui\SmartEdit\Sliders.cpp MODULE\gui\SmartEdit\SmartEdit.cpp MODULE\gui\QBufferDc\QBufferDC.cpp MODULE\gui\EnTabCtrl\BaseTabCtrl.cpp MODULE\gui\EnTabCtrl\EnTabCtrl.cpp MODULE\gui\ColoredCombo\ColoredCombo.cpp MODULE\gui\ColoredCombo\ColoredEdit.cpp MODULE\gui\ColoredCombo\ColoredEditInCombo.cpp MODULE\gui\ButtonSt\BCMenu.cpp MODULE\gui\ButtonSt\BtnST.cpp MODULE\gui\ButtonSt\CeXDib.cpp MODULE\gui\ButtonSt\ShadeButtonST.cpp MODULE\gui\ButtonSt\WinXPButtonST.cpp MODULE\gui\CustomSpinButton.cpp MODULE\gui\MySmartEdit.cpp kernel\globalobj.cpp kernel\progdata.cpp kernel\sysdata.cpp tools\MiniDumper.cpp tools\Takescreen.cpp UserMsgBox.cpp
+         04点胶台.cpp
+     1>04点胶台.cpp(437): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>04点胶台.cpp(440): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>04点胶台.cpp(467): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>04点胶台.cpp(471): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>04点胶台.cpp(476): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+         05点胶.cpp
+         06点胶台出料.cpp
+         AllAuto.cpp
+         AllFlag.cpp
+         02固晶台.cpp
+         01下片取料.cpp
+     1>01下片取料.cpp(697): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>01下片取料.cpp(700): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>01下片取料.cpp(726): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>01下片取料.cpp(730): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>01下片取料.cpp(735): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+         03固晶台出料.cpp
+         BaseModule.cpp
+         001Autodb_wh.cpp
+         002Autodb_db.cpp
+     1>bond\002Autodb_db.cpp(393): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+         003AutoDb_wf.cpp
+     1>bond\003AutoDb_wf.cpp(63): warning C4244: “初始化”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(64): warning C4244: “初始化”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(70): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(71): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(92): warning C4244: “初始化”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(93): warning C4244: “初始化”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(107): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(108): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(167): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(168): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(277): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(278): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(283): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(284): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(289): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(290): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(296): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(297): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(330): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(331): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(336): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(337): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(343): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(344): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(349): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(350): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(385): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(386): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(390): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(391): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(396): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(397): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(402): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(403): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(437): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(438): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(442): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(443): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(448): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(449): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(454): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(455): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(488): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(489): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(493): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(494): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(499): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(500): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(505): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(506): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(586): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(587): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(588): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(589): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(648): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(649): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(654): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(655): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(660): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(661): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(667): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(668): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(737): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(744): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(751): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(759): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(768): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(770): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(1085): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(1087): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(1197): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(1198): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(1199): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(1200): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(1224): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>bond\003AutoDb_wf.cpp(1225): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+         ButtonEx.cpp
+     1>ButtonEx.cpp(8): warning C4005: “BS_TYPEMASK”: 宏重定义
+                 C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\include\winuser.h(9459) : 参见“BS_TYPEMASK”的前一个定义
+         CXListCtrl.cpp
+         DialogBaseEx.cpp
+         DialogBasEx.cpp
+         DialogBasExt.cpp
+         DialogKeybd.cpp
+         DialogKeybdT.cpp
+         DlgDiagMtrBse.cpp
+     1>DlgDiagMtrBse.cpp(95): warning C4244: “初始化”: 从“double”转换到“int”，可能丢失数据
+     1>DlgDiagMtrBse.cpp(95): warning C4244: “初始化”: 从“double”转换到“int”，可能丢失数据
+     1>DlgDiagMtrBse.cpp(95): warning C4244: “初始化”: 从“double”转换到“int”，可能丢失数据
+         正在生成代码...
+         正在编译...
+         DlgFileprg.cpp
+         DlgLogIn.cpp
+         DlgMainBondWnd.cpp
+         DlgMainUiBond.cpp
+         DlgMainUiDiag.cpp
+     1>DlgMainUiDiag.cpp(77): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+         DlgMainUiLog.cpp
+         DlgMainUIPara.cpp
+     1>DlgMainUIPara.cpp(82): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+         DlgMainUiPrg.cpp
+     1>DlgMainUiPrg.cpp(158): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>DlgMainUiPrg.cpp(159): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>DlgMainUiPrg.cpp(164): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>DlgMainUiPrg.cpp(198): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>DlgMainUiPrg.cpp(199): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>DlgMainUiPrg.cpp(268): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+         DlgMainUiSys.cpp
+     1>DlgMainUiSys.cpp(78): warning C4244: “=”: 从“double”转换到“LONG”，可能丢失数据
+         DlgManualAlg.cpp
+         DlgMsgBox.cpp
+         DlgMsgBox2.cpp
+         DlgPrgName.cpp
+     1>DlgPrgName.cpp(98): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>DlgPrgName.cpp(99): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+         DlgSaveAs.cpp
+         DlgSysBdTab.cpp
+         DlgSysEpRc.cpp
+         DlgSysTime.cpp
+         DlgUiDiagMtrGeneral.cpp
+         DlgUiDiagMtrIO.cpp
+         DlgUiJogMvTo.cpp
+     1>DlgUiJogMvTo.cpp(182): warning C4244: “参数”: 从“double”转换到“int”，可能丢失数据
+     1>DlgUiJogMvTo.cpp(207): warning C4244: “参数”: 从“double”转换到“int”，可能丢失数据
+         正在生成代码...
+         正在编译...
+         DlgUIMtrIOPwm.cpp
+         DlgUIParaDelay.cpp
+         DlgUIParaPick.cpp
+         DlgUiPrgEdt1.cpp
+     1>DlgUiPrgEdt1.cpp(1579): warning C4244: “参数”: 从“double”转换到“int”，可能丢失数据
+     1>DlgUiPrgEdt1.cpp(1579): warning C4244: “参数”: 从“double”转换到“int”，可能丢失数据
+         DlgUiPrgWf1.cpp
+     1>DlgUiPrgWf1.cpp(622): warning C4244: “参数”: 从“double”转换到“int”，可能丢失数据
+     1>DlgUiPrgWf1.cpp(623): warning C4244: “参数”: 从“double”转换到“int”，可能丢失数据
+     1>DlgUiPrgWf1.cpp(642): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>DlgUiPrgWf1.cpp(643): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>DlgUiPrgWf1.cpp(644): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+     1>DlgUiPrgWf1.cpp(645): warning C4244: “=”: 从“double”转换到“int”，可能丢失数据
+         DlgUiSysDnPk.cpp
+         DlgUiSysInspect.cpp
+         HeaderCtrlCl.cpp
+         AutoRepeatButton.cpp
+         JogButton.cpp
+         UPngButton.cpp
+         IC_Bond.cpp
+         CInspectData.cpp
+     1>kernel\CInspectData.cpp(66): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\CInspectData.cpp(68): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\CInspectData.cpp(70): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\CInspectData.cpp(91): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\CInspectData.cpp(92): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+         Log.cpp
+     1>Log.cpp(58): warning C4996: '_vsnprintf': This function or variable may be unsafe. Consider using _vsnprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(363) : 参见“_vsnprintf”的声明
+     1>Log.cpp(109): warning C4996: '_vsnprintf': This function or variable may be unsafe. Consider using _vsnprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(363) : 参见“_vsnprintf”的声明
+     1>Log.cpp(175): warning C4996: '_vsnprintf': This function or variable may be unsafe. Consider using _vsnprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(363) : 参见“_vsnprintf”的声明
+     1>Log.cpp(238): warning C4996: '_vsnprintf': This function or variable may be unsafe. Consider using _vsnprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(363) : 参见“_vsnprintf”的声明
+         LogIn.cpp
+         MachineData.cpp
+     1>MachineData.cpp(21): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>MachineData.cpp(22): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>MachineData.cpp(35): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>MachineData.cpp(37): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>MachineData.cpp(39): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+         BkDialogST.cpp
+         HyperLink.cpp
+         MyDialogBar.cpp
+         MySocket.cpp
+         正在生成代码...
+         正在编译...
+         MyTabCtrl.cpp
+         PointF.cpp
+         PrgEpcDlg.cpp
+         Algthms.cpp
+         CIniRead.cpp
+         g_Func.cpp
+     1>g_Func.cpp(39): warning C4244: “=”: 从“LONGLONG”转换到“double”，可能丢失数据
+         IoCheckButton.cpp
+         IoLedStatic.cpp
+         MyColorBtn.cpp
+         MyColorSmartEdit.cpp
+         MyColorSpin.cpp
+         Sliders.cpp
+         SmartEdit.cpp
+     1>MODULE\gui\SmartEdit\SmartEdit.cpp(224): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>MODULE\gui\SmartEdit\SmartEdit.cpp(227): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>MODULE\gui\SmartEdit\SmartEdit.cpp(264): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(105) : 参见“strcpy”的声明
+     1>MODULE\gui\SmartEdit\SmartEdit.cpp(311): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>MODULE\gui\SmartEdit\SmartEdit.cpp(326): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+         QBufferDC.cpp
+         BaseTabCtrl.cpp
+         EnTabCtrl.cpp
+         ColoredCombo.cpp
+         ColoredEdit.cpp
+         ColoredEditInCombo.cpp
+         BCMenu.cpp
+     1>MODULE\gui\ButtonSt\BCMenu.cpp(210): warning C4996: 'wcscpy': This function or variable may be unsafe. Consider using wcscpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(283) : 参见“wcscpy”的声明
+     1>MODULE\gui\ButtonSt\BCMenu.cpp(1666): warning C4996: 'wcscpy': This function or variable may be unsafe. Consider using wcscpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(283) : 参见“wcscpy”的声明
+     1>MODULE\gui\ButtonSt\BCMenu.cpp(1948): warning C4018: “<”: 有符号/无符号不匹配
+         正在生成代码...
+         正在编译...
+         BtnST.cpp
+     1>MODULE\gui\ButtonSt\BtnST.cpp(19): warning C4005: “BS_TYPEMASK”: 宏重定义
+                 C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\include\winuser.h(9459) : 参见“BS_TYPEMASK”的前一个定义
+     1>MODULE\gui\ButtonSt\BtnST.cpp(2089): warning C4996: '_tcsncpy': This function or variable may be unsafe. Consider using _tcsncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\tchar.h(1516) : 参见“_tcsncpy”的声明
+     1>MODULE\gui\ButtonSt\BtnST.cpp(2319): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(105) : 参见“strcpy”的声明
+         CeXDib.cpp
+         ShadeButtonST.cpp
+     1>MODULE\gui\ButtonSt\ShadeButtonST.cpp(133): warning C4244: “=”: 从“long”转换到“BYTE”，可能丢失数据
+     1>MODULE\gui\ButtonSt\ShadeButtonST.cpp(134): warning C4244: “=”: 从“long”转换到“BYTE”，可能丢失数据
+         WinXPButtonST.cpp
+         CustomSpinButton.cpp
+         MySmartEdit.cpp
+     1>MODULE\gui\MySmartEdit.cpp(108): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(105) : 参见“strcpy”的声明
+         globalobj.cpp
+         progdata.cpp
+     1>kernel\progdata.cpp(26): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(27): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(63): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(81): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(105) : 参见“strcpy”的声明
+     1>kernel\progdata.cpp(110): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(125): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(126): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(154): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(158): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(159): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(168): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(170): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(171): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(193): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(196): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(198): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(199): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(216): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(217): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(230): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(244): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(785): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(105) : 参见“strcpy”的声明
+     1>kernel\progdata.cpp(1061): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(1063): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\progdata.cpp(1094): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(1095): warning C4996: 'mkdir': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _mkdir. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\direct.h(124) : 参见“mkdir”的声明
+     1>kernel\progdata.cpp(1097): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\progdata.cpp(1100): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+         sysdata.cpp
+     1>kernel\sysdata.cpp(18): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\sysdata.cpp(22): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\sysdata.cpp(23): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+     1>kernel\sysdata.cpp(33): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>kernel\sysdata.cpp(34): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(234) : 参见“fopen”的声明
+         MiniDumper.cpp
+     1>tools\MiniDumper.cpp(124): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>tools\MiniDumper.cpp(219): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(105) : 参见“strcpy”的声明
+     1>tools\MiniDumper.cpp(223): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(105) : 参见“strcpy”的声明
+     1>tools\MiniDumper.cpp(224): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\string.h(105) : 参见“strcpy”的声明
+     1>tools\MiniDumper.cpp(253): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>tools\MiniDumper.cpp(305): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+     1>tools\MiniDumper.cpp(317): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+                 E:\VisualStudio2010\Install\VC\include\stdio.h(371) : 参见“sprintf”的声明
+         Takescreen.cpp
+         UserMsgBox.cpp
+         正在生成代码...
+         E:\VisualStudio2010\Install\VC\bin\CL.exe /c /IE:\_MyCode\VS10\part1\IC_Bond1 /I.\hmi /I..\exh /Zi /nologo /W3 /WX- /Od /Ob1 /Oy- /D WIN32 /D NDEBUG /D _WINDOWS /D IC_Bond1_/StdAfx.h /D WIN32 /D NDEBUG /D _WINDOWS /D _VC80_UPGRADE=0x0600 /D _MBCS /D _AFXDLL /GF /Gm- /EHsc /MD /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Yu"stdafx.h" /Fp".\Release\IC_Bond.pch" /Fo".\Release\\" /Fd".\Release\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt tools\cputimer.cpp
+         cputimer.cpp
+     1>tools\cputimer.cpp(48): warning C4244: “return”: 从“double”转换到“int”，可能丢失数据
+       ResourceCompile:
+         所有输出均为最新。
+       Link:
+         E:\VisualStudio2010\Install\VC\bin\link.exe /ERRORREPORT:PROMPT /OUT:".\IC_Bond.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:..\exlib /MANIFEST /ManifestFile:".\IC_Bond.exe.intermediate.manifest" /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /DEBUG /PDB:"E:\_MyCode\VS10\part1\IC_Bond1\IC_Bond.pdb" /SUBSYSTEM:WINDOWS /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\IC_Bond.lib" /MACHINE:X86 .\IC_Bond.res
+         ".\Release\04点胶台.obj"
+         ".\Release\05点胶.obj"
+         ".\Release\06点胶台出料.obj"
+         .\Release\AllAuto.obj
+         .\Release\AllFlag.obj
+         ".\Release\02固晶台.obj"
+         ".\Release\01下片取料.obj"
+         ".\Release\03固晶台出料.obj"
+         .\Release\BaseModule.obj
+         .\Release\001Autodb_wh.obj
+         .\Release\002Autodb_db.obj
+         .\Release\003AutoDb_wf.obj
+         .\Release\ButtonEx.obj
+         .\Release\CXListCtrl.obj
+         .\Release\DialogBaseEx.obj
+         .\Release\DialogBasEx.obj
+         .\Release\DialogBasExt.obj
+         .\Release\DialogKeybd.obj
+         .\Release\DialogKeybdT.obj
+         .\Release\DlgDiagMtrBse.obj
+         .\Release\DlgFileprg.obj
+         .\Release\DlgLogIn.obj
+         .\Release\DlgMainBondWnd.obj
+         .\Release\DlgMainUiBond.obj
+         .\Release\DlgMainUiDiag.obj
+         .\Release\DlgMainUiLog.obj
+         .\Release\DlgMainUIPara.obj
+         .\Release\DlgMainUiPrg.obj
+         .\Release\DlgMainUiSys.obj
+         .\Release\DlgManualAlg.obj
+         .\Release\DlgMsgBox.obj
+         .\Release\DlgMsgBox2.obj
+         .\Release\DlgPrgName.obj
+         .\Release\DlgSaveAs.obj
+         .\Release\DlgSysBdTab.obj
+         .\Release\DlgSysEpRc.obj
+         .\Release\DlgSysTime.obj
+         .\Release\DlgUiDiagMtrGeneral.obj
+         .\Release\DlgUiDiagMtrIO.obj
+         .\Release\DlgUiJogMvTo.obj
+         .\Release\DlgUIMtrIOPwm.obj
+         .\Release\DlgUIParaDelay.obj
+         .\Release\DlgUIParaPick.obj
+         .\Release\DlgUiPrgEdt1.obj
+         .\Release\DlgUiPrgWf1.obj
+         .\Release\DlgUiSysDnPk.obj
+         .\Release\DlgUiSysInspect.obj
+         .\Release\HeaderCtrlCl.obj
+         .\Release\AutoRepeatButton.obj
+         .\Release\JogButton.obj
+         .\Release\UPngButton.obj
+         .\Release\IC_Bond.obj
+         .\Release\CInspectData.obj
+         .\Release\Log.obj
+         .\Release\LogIn.obj
+         .\Release\MachineData.obj
+         .\Release\BkDialogST.obj
+         .\Release\HyperLink.obj
+         .\Release\MyDialogBar.obj
+         .\Release\MySocket.obj
+         .\Release\MyTabCtrl.obj
+         .\Release\PointF.obj
+         .\Release\PrgEpcDlg.obj
+         .\Release\StdAfx.obj
+         .\Release\Algthms.obj
+         .\Release\CIniRead.obj
+         .\Release\g_Func.obj
+         .\Release\IoCheckButton.obj
+         .\Release\IoLedStatic.obj
+         .\Release\MyColorBtn.obj
+         .\Release\MyColorSmartEdit.obj
+         .\Release\MyColorSpin.obj
+         .\Release\Sliders.obj
+         .\Release\SmartEdit.obj
+         .\Release\QBufferDC.obj
+         .\Release\BaseTabCtrl.obj
+         .\Release\EnTabCtrl.obj
+         .\Release\ColoredCombo.obj
+         .\Release\ColoredEdit.obj
+         .\Release\ColoredEditInCombo.obj
+         .\Release\BCMenu.obj
+         .\Release\BtnST.obj
+         .\Release\CeXDib.obj
+         .\Release\ShadeButtonST.obj
+         .\Release\WinXPButtonST.obj
+         .\Release\CustomSpinButton.obj
+         .\Release\MySmartEdit.obj
+         .\Release\globalobj.obj
+         .\Release\progdata.obj
+         .\Release\sysdata.obj
+         .\Release\cputimer.obj
+         .\Release\MiniDumper.obj
+         .\Release\Takescreen.obj
+         .\Release\UserMsgBox.obj
+            正在创建库 .\IC_Bond.lib 和对象 .\IC_Bond.exp
+         IC_Bond.vcxproj -> E:\_MyCode\VS10\part1\IC_Bond1\.\IC_Bond.exe
+       Manifest:
+         C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\bin\mt.exe /nologo /verbose /out:"E:\_MyCode\VS10\part1\IC_Bond1\.\IC_Bond.exe.manifest" /manifest .\IC_Bond.exe.intermediate.manifest E:\VisualStudio2010\Install\VC\Include\Manifest\dpiaware.manifest
+       PostBuildEvent:
+         copy release\*.exe ..\Bt_bin  /y
+         :VCEnd
+         release\TL_Bond.exe
+         已复制         1 个文件。
+       FinalizeBuildStatus:
+         正在删除文件“.\IC_Bond.unsuccessfulbuild”。
+         正在对“.\IC_Bond.lastbuildstate”执行 Touch 任务。
+     1>已完成生成项目“E:\_MyCode\VS10\part1\IC_Bond1\IC_Bond.vcxproj”(build 个目标)的操作。
+
+生成成功。
+
+已用时间 00:00:05.02
